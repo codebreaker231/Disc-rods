@@ -149,7 +149,8 @@
         border-color: var(--accent);
       }
       #login-screen input,
-      .modal input {
+      .modal input,
+      .modal select {
         width: 100%;
         padding: 12px 14px;
         border-radius: 10px;
@@ -160,7 +161,8 @@
         outline: none;
       }
       #login-screen input:focus,
-      .modal input:focus {
+      .modal input:focus,
+      .modal select:focus {
         border-color: var(--green);
       }
       .auth-error {
@@ -197,6 +199,19 @@
       .btn-primary:disabled {
         opacity: 0.6;
         cursor: not-allowed;
+      }
+      .btn-danger {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--red);
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-danger:hover {
+        background: var(--red);
+        color: #fff;
       }
       #app {
         display: none;
@@ -294,6 +309,61 @@
         flex: 1;
         overflow-y: auto;
       }
+      .invite-section {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(16, 185, 129, 0.08);
+      }
+      .invite-section-title {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--green);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .invite-card {
+        background: var(--bg-sidebar);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 8px;
+      }
+      .invite-card:last-child {
+        margin-bottom: 0;
+      }
+      .invite-card-title {
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+      }
+      .invite-card-sub {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+      .invite-actions {
+        display: flex;
+        gap: 6px;
+      }
+      .invite-actions button {
+        flex: 1;
+        padding: 6px 8px;
+        border-radius: 7px;
+        border: none;
+        font-weight: 700;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .invite-accept {
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+      .invite-decline {
+        background: var(--bg-input);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
       .contact-item {
         display: flex;
         align-items: center;
@@ -345,6 +415,103 @@
       .settings-btn:hover {
         background: var(--bg-input);
         border-color: var(--accent);
+      }
+      .checklist-box {
+        max-height: 170px;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-dark);
+        padding: 6px;
+        margin-bottom: 12px;
+      }
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      .check-item:hover {
+        background: var(--bg-input);
+      }
+      .check-item input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .member-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        margin-bottom: 8px;
+      }
+      .member-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+      .member-name {
+        font-weight: 600;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .role-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--bg-input);
+        color: var(--text-muted);
+        text-transform: uppercase;
+        flex-shrink: 0;
+      }
+      .role-badge.admin {
+        background: rgba(250, 204, 21, 0.2);
+        color: #fde047;
+      }
+      .role-badge.moderator {
+        background: rgba(56, 189, 248, 0.2);
+        color: #7dd3fc;
+      }
+      .member-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .member-controls select {
+        width: auto;
+        padding: 5px 8px;
+        margin: 0;
+        font-size: 0.78rem;
+        border-radius: 7px;
+      }
+      .kick-btn {
+        padding: 5px 8px;
+        border-radius: 7px;
+        border: 1px solid var(--red);
+        background: transparent;
+        color: #fca5a5;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .kick-btn:hover {
+        background: var(--red);
+        color: #fff;
       }
       .theme-grid {
         display: grid;
@@ -430,7 +597,7 @@
         margin: 12px 0 16px;
       }
       .modal-section-title {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         text-transform: uppercase;
         letter-spacing: 0.6px;
         color: var(--text-muted);
@@ -465,12 +632,14 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 240px;
+        max-width: 260px;
       }
       .call-actions {
         display: flex;
         gap: 8px;
         flex-shrink: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
       .icon-btn {
         background: var(--bg-input);
@@ -480,7 +649,7 @@
         border-radius: 8px;
         cursor: pointer;
         font-weight: 600;
-        font-size: 0.88rem;
+        font-size: 0.85rem;
       }
       .icon-btn:hover {
         background: var(--accent);
@@ -521,7 +690,9 @@
         font-size: 0.72rem;
         font-weight: 700;
         color: var(--green);
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin-bottom: 2px;
       }
       .time {
@@ -574,7 +745,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.82);
+        background: rgba(0, 0, 0, 0.86);
         z-index: 100;
         align-items: center;
         justify-content: center;
@@ -585,7 +756,7 @@
         padding: 24px;
         border-radius: 16px;
         width: 100%;
-        max-width: 420px;
+        max-width: 440px;
         border: 1px solid var(--border);
         max-height: 90vh;
         overflow-y: auto;
@@ -608,47 +779,189 @@
       .btn-secondary:hover {
         background: var(--bg-input);
       }
-      .call-box {
-        background: var(--bg-sidebar);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        width: 100%;
-        max-width: 720px;
-        padding: 20px;
-        text-align: center;
+
+      /* Call Overlay (Fullscreen & Windowed) */
+      #call-overlay {
+        padding: 0;
+        background: #050b08;
+        z-index: 300;
+      }
+      #call-overlay.windowed {
+        padding: 24px;
+        background: rgba(0, 0, 0, 0.78);
+      }
+      .call-shell {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        justify-content: space-between;
+        overflow: hidden;
+        background: #040907;
       }
-      .video-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
+      #call-overlay.windowed .call-shell {
+        width: min(1120px, 95vw);
+        height: min(760px, 88vh);
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       }
-      .video-grid video {
+      .call-topbar {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 20px;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.78),
+          transparent
+        );
+        flex-wrap: wrap;
+      }
+      .call-topbar-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .call-stage {
+        position: relative;
+        flex: 1;
         width: 100%;
-        height: 240px;
-        background: #000;
-        border-radius: 12px;
-        object-fit: cover;
+        height: 100%;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
       }
-      #local-video {
+      .call-grid {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        align-items: stretch;
+      }
+      .video-tile {
+        position: relative;
+        background: #09120e;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 220px;
+      }
+      .video-tile video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition:
+          filter 0.2s ease,
+          transform 0.2s ease;
+      }
+      .video-tile video.contain {
+        object-fit: contain;
+        background: #030605;
+      }
+      .video-tile video.mirrored {
         transform: scaleX(-1);
+      }
+      .tile-label {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        background: rgba(0, 0, 0, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .afk-pill {
+        background: rgba(245, 158, 11, 0.25);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.5);
+        padding: 1px 7px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 800;
+      }
+      .call-bottom-panel {
+        position: relative;
+        z-index: 5;
+        padding: 12px 18px 20px;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.88),
+          rgba(0, 0, 0, 0.45),
+          transparent
+        );
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .effects-drawer {
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: rgba(18, 38, 31, 0.94);
+        border: 1px solid var(--border);
+        max-width: 860px;
+      }
+      .effects-drawer.open {
+        display: flex;
+      }
+      .fx-btn {
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-dark);
+        color: var(--text-main);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .fx-btn.active {
+        background: var(--accent);
+        color: var(--accent-text);
+        border-color: var(--accent);
       }
       .call-controls {
         display: flex;
         justify-content: center;
-        gap: 12px;
+        gap: 10px;
         flex-wrap: wrap;
       }
       .call-ctrl-btn {
-        padding: 11px 18px;
+        padding: 11px 16px;
         border-radius: 999px;
         border: none;
         background: var(--bg-input);
         color: #fff;
         font-weight: 600;
         cursor: pointer;
+        font-size: 0.88rem;
+      }
+      .call-ctrl-btn.active-toggle {
+        background: var(--accent);
+        color: var(--accent-text);
+      }
+      .call-ctrl-btn.afk-active {
+        background: #d97706;
+        color: #fff;
       }
       .call-ctrl-btn.end {
         background: var(--red);
@@ -657,6 +970,7 @@
         background: var(--green);
         color: #052e16;
       }
+
       #incoming-call-banner {
         display: none;
         position: fixed;
@@ -666,7 +980,7 @@
         border: 2px solid var(--green);
         border-radius: 14px;
         padding: 16px 20px;
-        z-index: 200;
+        z-index: 400;
         min-width: 280px;
       }
       @media (max-width: 768px) {
@@ -684,7 +998,7 @@
         }
         .icon-btn {
           padding: 6px 8px;
-          font-size: 0.8rem;
+          font-size: 0.78rem;
         }
       }
     </style>
@@ -748,6 +1062,10 @@
             + New Group
           </button>
         </div>
+        <div id="invite-section" class="invite-section" style="display: none">
+          <div class="invite-section-title">Group Invites</div>
+          <div id="invite-list"></div>
+        </div>
         <div class="contact-list" id="contact-list"></div>
         <div class="sidebar-footer">
           <button type="button" class="settings-btn" id="open-settings-btn">
@@ -780,8 +1098,17 @@
               <button
                 type="button"
                 class="icon-btn"
+                id="group-info-btn"
+                style="display: none"
+                title="Group info & roles"
+              >
+                👥 Info
+              </button>
+              <button
+                type="button"
+                class="icon-btn"
                 id="open-bg-btn"
-                title="Chat background"
+                title="Your personal chat background"
               >
                 🎨 Bg
               </button>
@@ -807,20 +1134,28 @@
       </main>
     </div>
 
+    <!-- Create Group Modal -->
     <div class="overlay" id="group-modal">
       <div class="modal">
         <h3 style="margin-bottom: 6px">Create Group</h3>
+        <p
+          style="
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+          "
+        >
+          You'll be the Admin (👑). Selected contacts receive an invite.
+        </p>
+        <div class="modal-section-title">Group Name</div>
         <input
           type="text"
           id="group-name-input"
-          placeholder="Group name"
+          placeholder="e.g. Weekend Squad"
           maxlength="30"
         />
-        <input
-          type="text"
-          id="group-members-input"
-          placeholder="Members (e.g. sam, jordan)"
-        />
+        <div class="modal-section-title">Invite from your Contacts</div>
+        <div class="checklist-box" id="group-contacts-checklist"></div>
         <div class="modal-actions">
           <button
             type="button"
@@ -835,16 +1170,83 @@
             style="flex: 1"
             id="create-group-btn"
           >
-            Create
+            Create &amp; Invite
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Per-chat Background Modal -->
+    <!-- Group Info / Roles / Admin Modal -->
+    <div class="overlay" id="group-info-modal">
+      <div class="modal">
+        <h3 id="gi-title" style="margin-bottom: 4px">Group Info</h3>
+        <p
+          id="gi-role-label"
+          style="
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+          "
+        ></p>
+        <div id="gi-admin-rename-block" style="display: none">
+          <div class="modal-section-title">Edit Group Name</div>
+          <div class="custom-bg-row">
+            <input type="text" id="gi-name-input" maxlength="30" />
+            <button
+              type="button"
+              class="btn-secondary"
+              style="flex: 0 0 auto; padding: 10px 14px"
+              id="gi-save-name-btn"
+            >
+              Save
+            </button>
+          </div>
+          <div class="settings-divider"></div>
+        </div>
+        <div class="modal-section-title">Members &amp; Roles</div>
+        <div id="gi-members-list"></div>
+        <div id="gi-invite-block" style="display: none">
+          <div class="settings-divider"></div>
+          <div class="modal-section-title">Invite Someone</div>
+          <div class="custom-bg-row">
+            <input
+              type="text"
+              id="gi-invite-input"
+              placeholder="Enter @username"
+              maxlength="20"
+            />
+            <button
+              type="button"
+              class="btn-secondary"
+              style="flex: 0 0 auto; padding: 10px 14px"
+              id="gi-invite-btn"
+            >
+              Invite
+            </button>
+          </div>
+          <div id="gi-contact-invite-list"></div>
+        </div>
+        <div class="status-msg" id="gi-status"></div>
+        <div class="modal-actions" style="margin-top: 12px">
+          <button type="button" class="btn-danger" id="gi-leave-or-delete-btn">
+            Leave Group
+          </button>
+          <button
+            type="button"
+            class="btn-primary"
+            style="flex: 1"
+            id="close-gi-modal-btn"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Per-Chat Background Modal -->
     <div class="overlay" id="bg-modal">
       <div class="modal">
-        <h3 style="margin-bottom: 6px">🎨 Chat Background</h3>
+        <h3 style="margin-bottom: 6px">🎨 Your Chat Background</h3>
         <p
           id="bg-target-label"
           style="
@@ -853,12 +1255,10 @@
             margin-bottom: 12px;
           "
         >
-          For this chat
+          Only visible to you.
         </p>
-
         <div class="modal-section-title">Presets</div>
         <div class="bg-grid" id="bg-grid"></div>
-
         <div class="modal-section-title">Custom Color</div>
         <div class="custom-bg-row">
           <input type="color" id="bg-color-picker" value="#07110d" />
@@ -866,7 +1266,6 @@
             Apply Color
           </button>
         </div>
-
         <div class="modal-section-title">Custom Image URL</div>
         <div class="custom-bg-row">
           <input
@@ -883,7 +1282,6 @@
             Set
           </button>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn-secondary" id="reset-bg-btn">
             Reset Default
@@ -903,7 +1301,6 @@
     <div class="overlay" id="settings-modal">
       <div class="modal">
         <h3 style="margin-bottom: 14px">⚙️ Settings</h3>
-
         <div class="modal-section-title">Color Theme</div>
         <div class="theme-grid" id="theme-grid">
           <button type="button" class="theme-swatch" data-theme="emerald">
@@ -922,9 +1319,7 @@
             <span class="swatch-dot" style="background: #e4e4e7"></span>Midnight
           </button>
         </div>
-
         <div class="settings-divider"></div>
-
         <div class="modal-section-title">Change Password</div>
         <input
           type="password"
@@ -953,7 +1348,6 @@
         >
           Update Password
         </button>
-
         <div class="modal-actions">
           <button
             type="button"
@@ -966,28 +1360,86 @@
       </div>
     </div>
 
+    <!-- Call Overlay (Fullscreen + Windowed + Group Grid + Screen Share + Effects + AFK) -->
     <div class="overlay" id="call-overlay">
-      <div class="call-box">
-        <div id="call-title" style="font-size: 1.15rem; font-weight: 700">
-          Calling...
+      <div class="call-shell">
+        <div class="call-topbar">
+          <div>
+            <div id="call-title" style="font-size: 1.1rem; font-weight: 700">
+              Calling...
+            </div>
+            <div
+              id="call-status"
+              style="font-size: 0.82rem; color: var(--green)"
+            >
+              Connecting...
+            </div>
+          </div>
+          <div class="call-topbar-actions">
+            <button type="button" class="icon-btn" id="toggle-fit-btn">
+              📐 Fit Screen
+            </button>
+            <button type="button" class="icon-btn" id="toggle-fullscreen-btn">
+              ⛶ Exit Fullscreen
+            </button>
+            <button type="button" class="icon-btn" id="toggle-fx-drawer-btn">
+              ✨ Video Effects
+            </button>
+          </div>
         </div>
-        <div id="call-status" style="font-size: 0.85rem; color: var(--green)">
-          Connecting...
+
+        <div class="call-stage">
+          <div class="call-grid" id="call-grid"></div>
         </div>
-        <div class="video-grid">
-          <video id="local-video" autoplay muted playsinline></video>
-          <video id="remote-video" autoplay playsinline></video>
-        </div>
-        <div class="call-controls">
-          <button type="button" class="call-ctrl-btn" id="toggle-mic-btn">
-            🎤 Mute
-          </button>
-          <button type="button" class="call-ctrl-btn" id="toggle-cam-btn">
-            📷 Cam Off
-          </button>
-          <button type="button" class="call-ctrl-btn end" id="end-call-btn">
-            End Call
-          </button>
+
+        <div class="call-bottom-panel">
+          <div class="effects-drawer" id="effects-drawer">
+            <button type="button" class="fx-btn active" data-fx="none">
+              Normal
+            </button>
+            <button type="button" class="fx-btn" data-fx="camo">
+              🦎 Camo Tint
+            </button>
+            <button type="button" class="fx-btn" data-fx="vivid">
+              🌈 Vivid
+            </button>
+            <button type="button" class="fx-btn" data-fx="bw">
+              🎞️ B&amp;W
+            </button>
+            <button type="button" class="fx-btn" data-fx="retro">
+              📼 Retro
+            </button>
+            <button type="button" class="fx-btn" data-fx="blur">
+              🌫️ Soft Blur
+            </button>
+            <button type="button" class="fx-btn" data-fx="neon">⚡ Neon</button>
+            <button type="button" class="fx-btn" data-fx="thermal">
+              🔥 Thermal
+            </button>
+            <button type="button" class="fx-btn" data-fx="warm">☀️ Warm</button>
+            <button type="button" class="fx-btn" data-fx="cool">❄️ Cool</button>
+            <button type="button" class="fx-btn" id="toggle-mirror-btn">
+              🪞 Mirror
+            </button>
+          </div>
+
+          <div class="call-controls">
+            <button type="button" class="call-ctrl-btn" id="toggle-mic-btn">
+              🎤 Mute
+            </button>
+            <button type="button" class="call-ctrl-btn" id="toggle-cam-btn">
+              📷 Cam Off
+            </button>
+            <button type="button" class="call-ctrl-btn" id="toggle-screen-btn">
+              🖥️ Share Screen
+            </button>
+            <button type="button" class="call-ctrl-btn" id="toggle-afk-btn">
+              💤 AFK
+            </button>
+            <button type="button" class="call-ctrl-btn end" id="end-call-btn">
+              End Call
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1032,7 +1484,6 @@
 
       firebase.initializeApp(FIREBASE_CONFIG);
       const db = firebase.database();
-
       const RTC_CONFIG = {
         iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
       };
@@ -1040,7 +1491,7 @@
       const SESSION_KEY = "camochat_session";
       const CHAT_KEY = "camochat_active_chat";
       const THEME_KEY = "camochat_theme";
-      const BG_STORAGE_KEY = "camochat_chat_bgs";
+      const FX_KEY = "camochat_video_fx";
 
       const BG_PRESETS = [
         { id: "default", label: "Default", css: "" },
@@ -1072,27 +1523,53 @@
         },
       ];
 
+      const FX_MAP = {
+        none: "none",
+        camo: "hue-rotate(38deg) saturate(1.45) contrast(1.08)",
+        vivid: "saturate(1.75) contrast(1.12)",
+        bw: "grayscale(1) contrast(1.15)",
+        retro: "sepia(0.65) contrast(1.08) brightness(0.95)",
+        blur: "blur(3px) brightness(1.05)",
+        neon: "hue-rotate(195deg) saturate(2.2) contrast(1.25)",
+        thermal: "invert(0.88) hue-rotate(180deg) saturate(2.4)",
+        warm: "sepia(0.28) saturate(1.35) brightness(1.04)",
+        cool: "hue-rotate(175deg) saturate(1.15) brightness(1.02)",
+      };
+
+      let authMode = "login",
+        currentUser = "",
+        activeChat = null,
+        restoredChatOnce = false;
+      let currentFx = localStorage.getItem(FX_KEY) || "none";
+      let mirrorLocal = true,
+        fitContain = false,
+        isAfk = false,
+        preAfkMicMuted = false,
+        preAfkCamOff = false;
+
+      function bgStorageKey() {
+        return `camochat_chat_bgs_${currentUser || "guest"}`;
+      }
       function getSavedBgs() {
         try {
-          return JSON.parse(localStorage.getItem(BG_STORAGE_KEY) || "{}");
+          return JSON.parse(localStorage.getItem(bgStorageKey()) || "{}");
         } catch (_) {
           return {};
         }
       }
-
       function saveChatBg(chatId, value) {
         const map = getSavedBgs();
         if (!value || value.type === "default") delete map[chatId];
         else map[chatId] = value;
-        localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(map));
+        localStorage.setItem(bgStorageKey(), JSON.stringify(map));
       }
-
       function applyChatBg(chatId) {
         const el = document.getElementById("messages-container");
         const entry = getSavedBgs()[chatId];
-        el.style.background = "";
-        el.style.backgroundImage = "";
-        el.style.backgroundColor = "";
+        el.style.background =
+          el.style.backgroundImage =
+          el.style.backgroundColor =
+            "";
         el.style.backgroundSize = "cover";
         if (!entry || entry.type === "default") return;
         if (entry.type === "preset") {
@@ -1109,7 +1586,6 @@
           el.style.backgroundPosition = "center";
         }
       }
-
       function renderBgGrid() {
         const grid = document.getElementById("bg-grid");
         grid.innerHTML = "";
@@ -1121,10 +1597,7 @@
             (!current && p.id === "default") ||
             (current?.type === "preset" && current.value === p.id);
           btn.className = "bg-preset" + (isActive ? " active" : "");
-          const thumbStyle = p.css
-            ? `background:${p.css};`
-            : `background:var(--bg-chat);`;
-          btn.innerHTML = `<span class="bg-thumb" style="${thumbStyle}"></span>${p.label}`;
+          btn.innerHTML = `<span class="bg-thumb" style="${p.css ? `background:${p.css};` : "background:var(--bg-chat);"}"></span>${p.label}`;
           btn.onclick = () => {
             if (!activeChat) return;
             saveChatBg(activeChat.id, {
@@ -1138,40 +1611,46 @@
         });
       }
 
-      // Theme handling
       function applyTheme(theme) {
         const valid = ["emerald", "ocean", "sunset", "amethyst", "midnight"];
         const t = valid.includes(theme) ? theme : "emerald";
         document.documentElement.setAttribute("data-theme", t);
         localStorage.setItem(THEME_KEY, t);
-        document.querySelectorAll(".theme-swatch").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.theme === t);
-        });
+        document
+          .querySelectorAll(".theme-swatch")
+          .forEach((btn) =>
+            btn.classList.toggle("active", btn.dataset.theme === t),
+          );
       }
       applyTheme(localStorage.getItem(THEME_KEY) || "emerald");
 
-      let authMode = "login";
-      let currentUser = "";
-      let activeChat = null;
-      let restoredChatOnce = false;
+      let contactsRef = null,
+        groupsRef = null,
+        invitesRef = null,
+        messagesRef = null,
+        presenceRef = null;
+      let incomingCallRef = null,
+        callAnswerRef = null,
+        callStatusRef = null,
+        candidateRef = null;
+      let groupRoomRef = null,
+        groupSignalsRef = null;
+      let contactsData = {},
+        groupsData = {},
+        invitesData = {};
 
-      let contactsRef = null;
-      let groupsRef = null;
-      let messagesRef = null;
-      let presenceRef = null;
-      let incomingCallRef = null;
-      let callAnswerRef = null;
-      let callStatusRef = null;
-      let candidateRef = null;
-
-      let contactsData = {};
-      let groupsData = {};
-      let pc = null;
-      let localStream = null;
-      let activeCallId = null;
-      let pendingCall = null;
-      let micMuted = false;
-      let camOff = false;
+      // Call state (supports both DM and Group Mesh)
+      let callMode = null; // "dm" | "group"
+      let activeCallId = null,
+        pendingCall = null;
+      let localStream = null,
+        screenStream = null,
+        isSharingScreen = false;
+      let micMuted = false,
+        camOff = false,
+        withVideoCall = false;
+      let dmPc = null;
+      const groupPeers = {}; // peerId -> { pc, stream, afk, sharing }
 
       const clean = (u) =>
         u
@@ -1193,17 +1672,28 @@
             })[c],
         );
 
+      function getMemberRole(g, user) {
+        if (!g) return "member";
+        if (g.roles && g.roles[user]) return g.roles[user];
+        return g.createdBy === user ? "admin" : "member";
+      }
+      function roleBadgeHtml(role) {
+        if (role === "admin")
+          return `<span class="role-badge admin">👑 Admin</span>`;
+        if (role === "moderator")
+          return `<span class="role-badge moderator">🛡️ Mod</span>`;
+        return `<span class="role-badge">Member</span>`;
+      }
+
       async function hashPassword(password, salt) {
-        const enc = new TextEncoder();
         const buf = await crypto.subtle.digest(
           "SHA-256",
-          enc.encode(`${salt}:${password}`),
+          new TextEncoder().encode(`${salt}:${password}`),
         );
         return Array.from(new Uint8Array(buf))
           .map((b) => b.toString(16).padStart(2, "0"))
           .join("");
       }
-
       function randomHex(bytes = 16) {
         const arr = new Uint8Array(bytes);
         crypto.getRandomValues(arr);
@@ -1212,12 +1702,12 @@
           .join("");
       }
 
-      const tabLogin = document.getElementById("tab-login");
-      const tabSignup = document.getElementById("tab-signup");
-      const authSubmitBtn = document.getElementById("auth-submit-btn");
-      const authError = document.getElementById("auth-error");
-      const usernameInput = document.getElementById("username-input");
-      const passwordInput = document.getElementById("password-input");
+      const tabLogin = document.getElementById("tab-login"),
+        tabSignup = document.getElementById("tab-signup");
+      const authSubmitBtn = document.getElementById("auth-submit-btn"),
+        authError = document.getElementById("auth-error");
+      const usernameInput = document.getElementById("username-input"),
+        passwordInput = document.getElementById("password-input");
 
       function setAuthMode(mode) {
         authMode = mode;
@@ -1229,14 +1719,13 @@
         passwordInput.autocomplete =
           mode === "login" ? "current-password" : "new-password";
       }
-
       tabLogin.addEventListener("click", () => setAuthMode("login"));
       tabSignup.addEventListener("click", () => setAuthMode("signup"));
 
       async function handleAuth() {
         authError.textContent = "";
-        const u = clean(usernameInput.value);
-        const pw = passwordInput.value;
+        const u = clean(usernameInput.value),
+          pw = passwordInput.value;
         if (!u) {
           authError.textContent = "Enter a valid username.";
           return;
@@ -1245,7 +1734,6 @@
           authError.textContent = "Password must be at least 6 characters.";
           return;
         }
-
         authSubmitBtn.disabled = true;
         try {
           const authSnap = await db.ref(`users/${u}/auth`).get();
@@ -1255,9 +1743,9 @@
                 "That username is already taken. Try logging in.";
               return;
             }
-            const salt = randomHex(16);
-            const hash = await hashPassword(pw, salt);
-            const token = randomHex(24);
+            const salt = randomHex(16),
+              hash = await hashPassword(pw, salt),
+              token = randomHex(24);
             await db
               .ref(`users/${u}/auth`)
               .set({ salt, hash, sessionToken: token, createdAt: Date.now() });
@@ -1270,8 +1758,7 @@
               return;
             }
             const { salt, hash } = authSnap.val();
-            const attempt = await hashPassword(pw, salt);
-            if (attempt !== hash) {
+            if ((await hashPassword(pw, salt)) !== hash) {
               authError.textContent = "Wrong password.";
               return;
             }
@@ -1289,26 +1776,21 @@
       }
 
       function cleanupListeners() {
-        if (contactsRef) {
-          contactsRef.off();
-          contactsRef = null;
-        }
-        if (groupsRef) {
-          groupsRef.off();
-          groupsRef = null;
-        }
-        if (messagesRef) {
-          messagesRef.off();
-          messagesRef = null;
-        }
-        if (presenceRef) {
-          presenceRef.off();
-          presenceRef = null;
-        }
-        if (incomingCallRef) {
-          incomingCallRef.off();
-          incomingCallRef = null;
-        }
+        [
+          contactsRef,
+          groupsRef,
+          invitesRef,
+          messagesRef,
+          presenceRef,
+          incomingCallRef,
+        ].forEach((r) => r && r.off());
+        contactsRef =
+          groupsRef =
+          invitesRef =
+          messagesRef =
+          presenceRef =
+          incomingCallRef =
+            null;
       }
 
       function tryRestoreSavedChat() {
@@ -1352,7 +1834,6 @@
           lastSeen: Date.now(),
         });
         db.ref(`users/${u}/presence/online`).onDisconnect().set(false);
-
         document.getElementById("login-screen").style.display = "none";
         document.getElementById("app").style.display = "flex";
         document.getElementById("my-avatar").textContent = u[0];
@@ -1370,9 +1851,37 @@
         groupsRef.on("value", (snap) => {
           groupsData = snap.val() || {};
           renderSidebar();
+          if (activeChat && activeChat.type === "group") {
+            const g = groupsData[activeChat.id];
+            if (!g || !g.members || !g.members[currentUser]) {
+              activeChat = null;
+              localStorage.removeItem(CHAT_KEY);
+              document.getElementById("group-info-modal").style.display =
+                "none";
+              document.getElementById("active-chat").style.display = "none";
+              document.getElementById("no-chat").style.display = "flex";
+            } else {
+              activeChat.name = g.name;
+              activeChat.members = Object.keys(g.members);
+              document.getElementById("chat-with-name").textContent = g.name;
+              document.getElementById("chat-subtitle").textContent =
+                `Group (${getMemberRole(g, currentUser)}) · ` +
+                activeChat.members.map((m) => "@" + m).join(", ");
+              if (
+                document.getElementById("group-info-modal").style.display ===
+                "flex"
+              )
+                renderGroupInfoModal();
+            }
+          }
           tryRestoreSavedChat();
         });
 
+        invitesRef = db.ref(`groupInvites/${u}`);
+        invitesRef.on("value", (snap) => {
+          invitesData = snap.val() || {};
+          renderInvites();
+        });
         watchIncomingCalls();
       }
 
@@ -1385,11 +1894,8 @@
           if (!cleanU || !token) return;
           authSubmitBtn.disabled = true;
           const snap = await db.ref(`users/${cleanU}/auth/sessionToken`).get();
-          if (snap.exists() && snap.val() === token) {
-            enterApp(cleanU);
-          } else {
-            localStorage.removeItem(SESSION_KEY);
-          }
+          if (snap.exists() && snap.val() === token) enterApp(cleanU);
+          else localStorage.removeItem(SESSION_KEY);
         } catch (_) {
           localStorage.removeItem(SESSION_KEY);
         } finally {
@@ -1420,22 +1926,66 @@
         localStorage.removeItem(CHAT_KEY);
         currentUser = "";
         activeChat = null;
-        document.getElementById("settings-modal").style.display = "none";
-        document.getElementById("bg-modal").style.display = "none";
+        [
+          "settings-modal",
+          "bg-modal",
+          "group-modal",
+          "group-info-modal",
+        ].forEach((id) => {
+          document.getElementById(id).style.display = "none";
+        });
         document.getElementById("active-chat").style.display = "none";
         document.getElementById("no-chat").style.display = "flex";
         document.getElementById("app").style.display = "none";
         document.getElementById("login-screen").style.display = "block";
       });
 
-      // Background modal wiring
+      function renderInvites() {
+        const section = document.getElementById("invite-section"),
+          list = document.getElementById("invite-list");
+        const entries = Object.entries(invitesData || {});
+        if (!entries.length) {
+          section.style.display = "none";
+          list.innerHTML = "";
+          return;
+        }
+        section.style.display = "block";
+        list.innerHTML = "";
+        entries.forEach(([groupId, inv]) => {
+          if (!inv) return;
+          const card = document.createElement("div");
+          card.className = "invite-card";
+          card.innerHTML = `<div class="invite-card-title"># ${esc(inv.groupName || "Group")}</div><div class="invite-card-sub">Invited by @${esc(inv.from || "someone")}</div><div class="invite-actions"><button type="button" class="invite-accept">Accept</button><button type="button" class="invite-decline">Decline</button></div>`;
+          card.querySelector(".invite-accept").onclick = async () => {
+            await db.ref(`groups/${groupId}/members/${currentUser}`).set(true);
+            await db
+              .ref(`groups/${groupId}/roles/${currentUser}`)
+              .set("member");
+            await db.ref(`groupInvites/${currentUser}/${groupId}`).remove();
+            const g = groupsData[groupId];
+            if (g)
+              openChat({
+                type: "group",
+                id: groupId,
+                name: g.name,
+                members: Array.from(
+                  new Set([...Object.keys(g.members || {}), currentUser]),
+                ),
+              });
+          };
+          card.querySelector(".invite-decline").onclick = () =>
+            db.ref(`groupInvites/${currentUser}/${groupId}`).remove();
+          list.appendChild(card);
+        });
+      }
+
       const bgModal = document.getElementById("bg-modal");
       document.getElementById("open-bg-btn").addEventListener("click", () => {
         if (!activeChat) return;
         document.getElementById("bg-target-label").textContent =
           activeChat.type === "group"
-            ? `For group: ${activeChat.name}`
-            : `For chat with @${activeChat.name}`;
+            ? `Only visible to you · ${activeChat.name}`
+            : `Only visible to you · @${activeChat.name}`;
         const saved = getSavedBgs()[activeChat.id];
         document.getElementById("bg-url-input").value =
           saved?.type === "url" ? saved.value : "";
@@ -1450,13 +2000,14 @@
       bgModal.addEventListener("click", (e) => {
         if (e.target === bgModal) bgModal.style.display = "none";
       });
-
       document
         .getElementById("apply-bg-color-btn")
         .addEventListener("click", () => {
           if (!activeChat) return;
-          const color = document.getElementById("bg-color-picker").value;
-          saveChatBg(activeChat.id, { type: "color", value: color });
+          saveChatBg(activeChat.id, {
+            type: "color",
+            value: document.getElementById("bg-color-picker").value,
+          });
           applyChatBg(activeChat.id);
           renderBgGrid();
         });
@@ -1478,21 +2029,20 @@
         renderBgGrid();
       });
 
-      // Settings modal (theme + password change)
-      const settingsModal = document.getElementById("settings-modal");
-      const pwStatus = document.getElementById("pw-status");
-      const currentPwInput = document.getElementById("current-pw-input");
-      const newPwInput = document.getElementById("new-pw-input");
-      const confirmPwInput = document.getElementById("confirm-pw-input");
-      const savePwBtn = document.getElementById("save-pw-btn");
-
+      const settingsModal = document.getElementById("settings-modal"),
+        pwStatus = document.getElementById("pw-status");
+      const currentPwInput = document.getElementById("current-pw-input"),
+        newPwInput = document.getElementById("new-pw-input"),
+        confirmPwInput = document.getElementById("confirm-pw-input"),
+        savePwBtn = document.getElementById("save-pw-btn");
       document
         .getElementById("open-settings-btn")
         .addEventListener("click", () => {
-          currentPwInput.value = "";
-          newPwInput.value = "";
-          confirmPwInput.value = "";
-          pwStatus.textContent = "";
+          currentPwInput.value =
+            newPwInput.value =
+            confirmPwInput.value =
+            pwStatus.textContent =
+              "";
           pwStatus.className = "status-msg";
           settingsModal.style.display = "flex";
         });
@@ -1505,20 +2055,18 @@
       settingsModal.addEventListener("click", (e) => {
         if (e.target === settingsModal) settingsModal.style.display = "none";
       });
-
-      document.querySelectorAll(".theme-swatch").forEach((btn) => {
-        btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
-      });
-
+      document
+        .querySelectorAll(".theme-swatch")
+        .forEach((btn) =>
+          btn.addEventListener("click", () => applyTheme(btn.dataset.theme)),
+        );
       savePwBtn.addEventListener("click", async () => {
         pwStatus.className = "status-msg err";
         pwStatus.textContent = "";
         if (!currentUser) return;
-
-        const cur = currentPwInput.value;
-        const next = newPwInput.value;
-        const conf = confirmPwInput.value;
-
+        const cur = currentPwInput.value,
+          next = newPwInput.value,
+          conf = confirmPwInput.value;
         if (!cur) {
           pwStatus.textContent = "Enter your current password.";
           return;
@@ -1531,7 +2079,6 @@
           pwStatus.textContent = "New passwords do not match.";
           return;
         }
-
         savePwBtn.disabled = true;
         try {
           const snap = await db.ref(`users/${currentUser}/auth`).get();
@@ -1540,21 +2087,16 @@
             return;
           }
           const { salt, hash } = snap.val();
-          const attempt = await hashPassword(cur, salt);
-          if (attempt !== hash) {
+          if ((await hashPassword(cur, salt)) !== hash) {
             pwStatus.textContent = "Current password is incorrect.";
             return;
           }
-
-          const newSalt = randomHex(16);
-          const newHash = await hashPassword(next, newSalt);
+          const newSalt = randomHex(16),
+            newHash = await hashPassword(next, newSalt);
           await db
             .ref(`users/${currentUser}/auth`)
             .update({ salt: newSalt, hash: newHash });
-
-          currentPwInput.value = "";
-          newPwInput.value = "";
-          confirmPwInput.value = "";
+          currentPwInput.value = newPwInput.value = confirmPwInput.value = "";
           pwStatus.className = "status-msg ok";
           pwStatus.textContent = "Password updated!";
         } catch (err) {
@@ -1571,7 +2113,6 @@
         db.ref(`contacts/${friend}/${currentUser}`).set(true);
         openChat({ type: "dm", id: dmId(currentUser, friend), name: friend });
       }
-
       const addUserInput = document.getElementById("add-user-input");
       document.getElementById("add-user-btn").addEventListener("click", () => {
         addContact(addUserInput.value);
@@ -1590,29 +2131,205 @@
         .getElementById("open-group-modal-btn")
         .addEventListener("click", () => {
           document.getElementById("group-name-input").value = "";
-          document.getElementById("group-members-input").value = "";
+          const box = document.getElementById("group-contacts-checklist"),
+            friends = Object.keys(contactsData || {});
+          box.innerHTML = friends.length
+            ? ""
+            : `<div style="padding:10px;color:var(--text-muted);font-size:0.84rem;">No contacts yet. Add someone first, or invite them later from Group Info.</div>`;
+          friends.forEach((f) => {
+            const label = document.createElement("label");
+            label.className = "check-item";
+            label.innerHTML = `<input type="checkbox" value="${esc(f)}" /><span>@${esc(f)}</span>`;
+            box.appendChild(label);
+          });
           groupModal.style.display = "flex";
         });
       document
         .getElementById("close-group-modal-btn")
         .addEventListener("click", () => (groupModal.style.display = "none"));
+      groupModal.addEventListener("click", (e) => {
+        if (e.target === groupModal) groupModal.style.display = "none";
+      });
       document
         .getElementById("create-group-btn")
-        .addEventListener("click", () => {
+        .addEventListener("click", async () => {
           const name = document.getElementById("group-name-input").value.trim();
-          const raw = document
-            .getElementById("group-members-input")
-            .value.split(",")
-            .map(clean)
-            .filter(Boolean);
           if (!name || !currentUser) return;
-          const members = Array.from(new Set([currentUser, ...raw]));
+          const selected = Array.from(
+            document.querySelectorAll(
+              "#group-contacts-checklist input:checked",
+            ),
+          )
+            .map((cb) => clean(cb.value))
+            .filter(Boolean);
           const id = "grp__" + Date.now();
-          const memberMap = {};
-          members.forEach((m) => (memberMap[m] = true));
-          db.ref(`groups/${id}`).set({ id, name, members: memberMap });
+          await db
+            .ref(`groups/${id}`)
+            .set({
+              id,
+              name,
+              createdBy: currentUser,
+              members: { [currentUser]: true },
+              roles: { [currentUser]: "admin" },
+            });
+          for (const friend of selected) {
+            if (friend !== currentUser)
+              await db
+                .ref(`groupInvites/${friend}/${id}`)
+                .set({
+                  groupId: id,
+                  groupName: name,
+                  from: currentUser,
+                  sentAt: Date.now(),
+                });
+          }
           groupModal.style.display = "none";
-          openChat({ type: "group", id, name, members });
+          openChat({ type: "group", id, name, members: [currentUser] });
+        });
+
+      const giModal = document.getElementById("group-info-modal"),
+        giStatus = document.getElementById("gi-status");
+      function renderGroupInfoModal() {
+        if (!activeChat || activeChat.type !== "group") return;
+        const g = groupsData[activeChat.id];
+        if (!g) return;
+        const myRole = getMemberRole(g, currentUser),
+          isAdmin = myRole === "admin",
+          canInvite = isAdmin || myRole === "moderator";
+        document.getElementById("gi-title").textContent = `# ${g.name}`;
+        document.getElementById("gi-role-label").textContent =
+          `Your role: ${myRole.toUpperCase()}`;
+        document.getElementById("gi-name-input").value = g.name;
+        document.getElementById("gi-admin-rename-block").style.display = isAdmin
+          ? "block"
+          : "none";
+        document.getElementById("gi-invite-block").style.display = canInvite
+          ? "block"
+          : "none";
+        const membersList = document.getElementById("gi-members-list");
+        membersList.innerHTML = "";
+        Object.keys(g.members || {}).forEach((m) => {
+          const r = getMemberRole(g, m),
+            row = document.createElement("div");
+          row.className = "member-row";
+          row.innerHTML = `<div class="member-info"><span class="member-name">@${esc(m)}${m === currentUser ? " (you)" : ""}</span>${roleBadgeHtml(r)}</div><div class="member-controls"></div>`;
+          const ctrls = row.querySelector(".member-controls");
+          if (isAdmin && m !== currentUser) {
+            const sel = document.createElement("select");
+            sel.innerHTML = `<option value="member" ${r === "member" ? "selected" : ""}>Member</option><option value="moderator" ${r === "moderator" ? "selected" : ""}>Mod</option><option value="admin" ${r === "admin" ? "selected" : ""}>Admin</option>`;
+            sel.onchange = async () => {
+              await db.ref(`groups/${g.id}/roles/${m}`).set(sel.value);
+              giStatus.className = "status-msg ok";
+              giStatus.textContent = `Updated @${m} to ${sel.value}.`;
+            };
+            const kick = document.createElement("button");
+            kick.type = "button";
+            kick.className = "kick-btn";
+            kick.textContent = "Remove";
+            kick.onclick = async () => {
+              await db.ref(`groups/${g.id}/members/${m}`).remove();
+              await db.ref(`groups/${g.id}/roles/${m}`).remove();
+              giStatus.className = "status-msg ok";
+              giStatus.textContent = `Removed @${m}.`;
+            };
+            ctrls.append(sel, kick);
+          }
+          membersList.appendChild(row);
+        });
+        const quickInviteBox = document.getElementById(
+          "gi-contact-invite-list",
+        );
+        quickInviteBox.innerHTML = "";
+        if (canInvite) {
+          Object.keys(contactsData || {})
+            .filter((f) => !(g.members && g.members[f]))
+            .forEach((f) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "icon-btn";
+              btn.style.margin = "4px 6px 0 0";
+              btn.textContent = `+ Invite @${f}`;
+              btn.onclick = async () => {
+                await db
+                  .ref(`groupInvites/${f}/${g.id}`)
+                  .set({
+                    groupId: g.id,
+                    groupName: g.name,
+                    from: currentUser,
+                    sentAt: Date.now(),
+                  });
+                giStatus.className = "status-msg ok";
+                giStatus.textContent = `Invite sent to @${f}!`;
+              };
+              quickInviteBox.appendChild(btn);
+            });
+        }
+        document.getElementById("gi-leave-or-delete-btn").textContent = isAdmin
+          ? "Delete Group"
+          : "Leave Group";
+      }
+      document
+        .getElementById("group-info-btn")
+        .addEventListener("click", () => {
+          giStatus.textContent = "";
+          renderGroupInfoModal();
+          giModal.style.display = "flex";
+        });
+      document
+        .getElementById("close-gi-modal-btn")
+        .addEventListener("click", () => (giModal.style.display = "none"));
+      giModal.addEventListener("click", (e) => {
+        if (e.target === giModal) giModal.style.display = "none";
+      });
+      document
+        .getElementById("gi-save-name-btn")
+        .addEventListener("click", async () => {
+          if (!activeChat || activeChat.type !== "group") return;
+          const newName = document.getElementById("gi-name-input").value.trim();
+          if (!newName) return;
+          await db.ref(`groups/${activeChat.id}/name`).set(newName);
+          giStatus.className = "status-msg ok";
+          giStatus.textContent = "Group name updated!";
+        });
+      document
+        .getElementById("gi-invite-btn")
+        .addEventListener("click", async () => {
+          if (!activeChat || activeChat.type !== "group") return;
+          const g = groupsData[activeChat.id],
+            inp = document.getElementById("gi-invite-input"),
+            target = clean(inp.value);
+          if (!target || !g) return;
+          if (g.members && g.members[target]) {
+            giStatus.className = "status-msg err";
+            giStatus.textContent = `@${target} is already in the group.`;
+            return;
+          }
+          await db
+            .ref(`groupInvites/${target}/${g.id}`)
+            .set({
+              groupId: g.id,
+              groupName: g.name,
+              from: currentUser,
+              sentAt: Date.now(),
+            });
+          inp.value = "";
+          giStatus.className = "status-msg ok";
+          giStatus.textContent = `Invite sent to @${target}!`;
+        });
+      document
+        .getElementById("gi-leave-or-delete-btn")
+        .addEventListener("click", async () => {
+          if (!activeChat || activeChat.type !== "group") return;
+          const g = groupsData[activeChat.id];
+          if (!g) return;
+          if (getMemberRole(g, currentUser) === "admin") {
+            await db.ref(`groups/${g.id}`).remove();
+            await db.ref(`messages/${g.id}`).remove();
+          } else {
+            await db.ref(`groups/${g.id}/members/${currentUser}`).remove();
+            await db.ref(`groups/${g.id}/roles/${currentUser}`).remove();
+          }
+          giModal.style.display = "none";
         });
 
       function renderSidebar() {
@@ -1620,10 +2337,17 @@
         list.innerHTML = "";
         Object.values(groupsData).forEach((g) => {
           if (!g || !g.members || !g.members[currentUser]) return;
+          const myRole = getMemberRole(g, currentUser);
+          const roleTag =
+            myRole === "admin"
+              ? " · 👑 Admin"
+              : myRole === "moderator"
+                ? " · 🛡️ Mod"
+                : "";
           const el = document.createElement("div");
           el.className =
             "contact-item" + (activeChat?.id === g.id ? " active" : "");
-          el.innerHTML = `<div class="avatar group-avatar">#</div><div class="contact-meta"><div class="contact-name">${esc(g.name)}</div><div class="contact-preview">Group chat</div></div>`;
+          el.innerHTML = `<div class="avatar group-avatar">#</div><div class="contact-meta"><div class="contact-name">${esc(g.name)}</div><div class="contact-preview">Group chat${roleTag}</div></div>`;
           el.onclick = () =>
             openChat({
               type: "group",
@@ -1634,8 +2358,8 @@
           list.appendChild(el);
         });
         Object.keys(contactsData).forEach((friend) => {
-          const id = dmId(currentUser, friend);
-          const el = document.createElement("div");
+          const id = dmId(currentUser, friend),
+            el = document.createElement("div");
           el.className =
             "contact-item" + (activeChat?.id === id ? " active" : "");
           el.innerHTML = `<div class="avatar">${esc(friend[0])}</div><div class="contact-meta"><div class="contact-name">@${esc(friend)}</div><div class="contact-preview">Direct chat</div></div>`;
@@ -1653,7 +2377,6 @@
         document.getElementById("no-chat").style.display = "none";
         document.getElementById("active-chat").style.display = "flex";
         applyChatBg(chat.id);
-
         if (presenceRef) {
           presenceRef.off();
           presenceRef = null;
@@ -1662,17 +2385,21 @@
           messagesRef.off();
           messagesRef = null;
         }
-
-        const av = document.getElementById("chat-avatar");
+        const av = document.getElementById("chat-avatar"),
+          groupInfoBtn = document.getElementById("group-info-btn");
         if (chat.type === "group") {
+          const g = groupsData[chat.id];
           av.textContent = "#";
           av.classList.add("group-avatar");
+          groupInfoBtn.style.display = "inline-block";
           document.getElementById("chat-with-name").textContent = chat.name;
           document.getElementById("chat-subtitle").textContent =
-            "Group · " + chat.members.map((m) => "@" + m).join(", ");
+            `Group (${getMemberRole(g, currentUser)}) · ` +
+            chat.members.map((m) => "@" + m).join(", ");
         } else {
           av.textContent = chat.name[0];
           av.classList.remove("group-avatar");
+          groupInfoBtn.style.display = "none";
           document.getElementById("chat-with-name").textContent =
             "@" + chat.name;
           presenceRef = db.ref(`users/${chat.name}/presence/online`);
@@ -1682,7 +2409,6 @@
               : "○ Offline";
           });
         }
-
         renderSidebar();
         const container = document.getElementById("messages-container");
         container.innerHTML = "";
@@ -1690,13 +2416,14 @@
         messagesRef.on("child_added", (snap) => {
           const m = snap.val();
           if (!m) return;
-          const out = m.sender === currentUser;
-          const div = document.createElement("div");
+          const out = m.sender === currentUser,
+            div = document.createElement("div");
           div.className = "message " + (out ? "outgoing" : "incoming");
-          const tag =
-            chat.type === "group" && !out
-              ? `<span class="sender-tag">@${esc(m.sender)}</span>`
-              : "";
+          let tag = "";
+          if (chat.type === "group" && !out) {
+            const r = getMemberRole(groupsData[chat.id], m.sender);
+            tag = `<span class="sender-tag">@${esc(m.sender)} ${r !== "member" ? roleBadgeHtml(r) : ""}</span>`;
+          }
           div.innerHTML = `${tag}${esc(m.text)}<span class="time">${esc(m.time || "")}</span>`;
           container.appendChild(div);
           container.scrollTop = container.scrollHeight;
@@ -1707,8 +2434,8 @@
         .getElementById("message-form")
         .addEventListener("submit", (e) => {
           e.preventDefault();
-          const inp = document.getElementById("message-input");
-          const text = inp.value.trim();
+          const inp = document.getElementById("message-input"),
+            text = inp.value.trim();
           if (!text || !activeChat || !currentUser) return;
           db.ref(`messages/${activeChat.id}`).push({
             sender: currentUser,
@@ -1721,54 +2448,343 @@
           inp.value = "";
         });
 
-      function resetMediaButtons(withVideo) {
-        micMuted = false;
-        camOff = false;
-        document.getElementById("toggle-mic-btn").textContent = "🎤 Mute";
-        document.getElementById("toggle-cam-btn").textContent = "📷 Cam Off";
-        document.getElementById("toggle-cam-btn").style.display = withVideo
-          ? "inline-block"
-          : "none";
+      // Video effects, mirror, fit, fullscreen
+      function renderCallTiles() {
+        const grid = document.getElementById("call-grid");
+        grid.innerHTML = "";
+
+        // Local tile
+        const localTile = document.createElement("div");
+        localTile.className = "video-tile";
+        const localVid = document.createElement("video");
+        localVid.id = "local-video";
+        localVid.autoplay = true;
+        localVid.muted = true;
+        localVid.playsInline = true;
+        localVid.srcObject =
+          isSharingScreen && screenStream ? screenStream : localStream;
+        localVid.style.filter = isSharingScreen
+          ? "none"
+          : FX_MAP[currentFx] || "none";
+        localVid.classList.toggle("mirrored", mirrorLocal && !isSharingScreen);
+        localVid.classList.toggle("contain", fitContain || isSharingScreen);
+        localTile.appendChild(localVid);
+        const localLabel = document.createElement("div");
+        localLabel.className = "tile-label";
+        localLabel.innerHTML = `@${esc(currentUser)} (You)${isSharingScreen ? " · 🖥️ Sharing" : ""}${isAfk ? `<span class="afk-pill">💤 AFK</span>` : ""}`;
+        localTile.appendChild(localLabel);
+        grid.appendChild(localTile);
+
+        // Remote tiles
+        if (callMode === "dm" && dmPc) {
+          const peerName = activeChat?.name || "Peer";
+          const tile = document.createElement("div");
+          tile.className = "video-tile";
+          const vid = document.createElement("video");
+          vid.id = "remote-video";
+          vid.autoplay = true;
+          vid.playsInline = true;
+          if (dmPc._remoteStream) vid.srcObject = dmPc._remoteStream;
+          vid.classList.toggle("contain", fitContain);
+          tile.appendChild(vid);
+          const lbl = document.createElement("div");
+          lbl.className = "tile-label";
+          lbl.textContent = `@${peerName}`;
+          tile.appendChild(lbl);
+          grid.appendChild(tile);
+        } else if (callMode === "group") {
+          Object.entries(groupPeers).forEach(([peerId, p]) => {
+            const tile = document.createElement("div");
+            tile.className = "video-tile";
+            const vid = document.createElement("video");
+            vid.autoplay = true;
+            vid.playsInline = true;
+            if (p.stream) vid.srcObject = p.stream;
+            vid.classList.toggle("contain", fitContain || p.sharing);
+            tile.appendChild(vid);
+            const lbl = document.createElement("div");
+            lbl.className = "tile-label";
+            lbl.innerHTML = `@${esc(peerId)}${p.sharing ? " · 🖥️ Sharing" : ""}${p.afk ? `<span class="afk-pill">💤 AFK</span>` : ""}`;
+            tile.appendChild(lbl);
+            grid.appendChild(tile);
+          });
+        }
+      }
+
+      function applyVideoEffect(fx) {
+        currentFx = FX_MAP[fx] ? fx : "none";
+        localStorage.setItem(FX_KEY, currentFx);
+        document
+          .querySelectorAll(".fx-btn[data-fx]")
+          .forEach((btn) =>
+            btn.classList.toggle("active", btn.dataset.fx === currentFx),
+          );
+        document
+          .getElementById("toggle-mirror-btn")
+          .classList.toggle("active", mirrorLocal);
+        renderCallTiles();
+      }
+
+      document
+        .getElementById("toggle-fx-drawer-btn")
+        .addEventListener("click", () =>
+          document.getElementById("effects-drawer").classList.toggle("open"),
+        );
+      document
+        .querySelectorAll(".fx-btn[data-fx]")
+        .forEach((btn) =>
+          btn.addEventListener("click", () => applyVideoEffect(btn.dataset.fx)),
+        );
+      document
+        .getElementById("toggle-mirror-btn")
+        .addEventListener("click", () => {
+          mirrorLocal = !mirrorLocal;
+          applyVideoEffect(currentFx);
+        });
+      document
+        .getElementById("toggle-fit-btn")
+        .addEventListener("click", () => {
+          fitContain = !fitContain;
+          document.getElementById("toggle-fit-btn").textContent = fitContain
+            ? "📐 Fill Screen"
+            : "📐 Fit Screen";
+          renderCallTiles();
+        });
+
+      async function syncFullscreenButton() {
+        const btn = document.getElementById("toggle-fullscreen-btn");
+        const overlay = document.getElementById("call-overlay");
+        const isFs = Boolean(document.fullscreenElement);
+        overlay.classList.toggle("windowed", !isFs);
+        btn.textContent = isFs ? "⛶ Exit Fullscreen" : "⛶ Fullscreen";
+      }
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+      document
+        .getElementById("toggle-fullscreen-btn")
+        .addEventListener("click", async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else if (document.documentElement.requestFullscreen)
+              await document.documentElement.requestFullscreen();
+          } catch (_) {}
+          syncFullscreenButton();
+        });
+
+      async function enterFullscreenCall() {
+        const overlay = document.getElementById("call-overlay");
+        overlay.style.display = "flex";
+        overlay.classList.remove("windowed");
+        applyVideoEffect(currentFx);
+        try {
+          if (
+            document.documentElement.requestFullscreen &&
+            !document.fullscreenElement
+          )
+            await document.documentElement.requestFullscreen();
+        } catch (_) {}
+        syncFullscreenButton();
+      }
+
+      async function replaceOutgoingVideoTrack(newTrack) {
+        const pcs =
+          callMode === "group"
+            ? Object.values(groupPeers).map((p) => p.pc)
+            : dmPc
+              ? [dmPc]
+              : [];
+        for (const peer of pcs) {
+          if (!peer) continue;
+          const sender = peer
+            .getSenders()
+            .find((s) => s.track && s.track.kind === "video");
+          if (sender) {
+            await sender.replaceTrack(newTrack).catch(() => {});
+          } else if (newTrack && localStream) {
+            peer.addTrack(newTrack, localStream);
+          }
+        }
       }
 
       async function initMedia(withVideo) {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
           throw new Error("Camera/mic requires HTTPS or localhost.");
-        }
+        withVideoCall = withVideo;
         localStream = await navigator.mediaDevices.getUserMedia({
           audio: true,
           video: withVideo,
         });
-        document.getElementById("local-video").srcObject = localStream;
-        document.getElementById("local-video").style.display = withVideo
-          ? "block"
-          : "none";
-        resetMediaButtons(withVideo);
+        micMuted = camOff = isSharingScreen = isAfk = false;
+        document.getElementById("toggle-mic-btn").textContent = "🎤 Mute";
+        document.getElementById("toggle-cam-btn").textContent = "📷 Cam Off";
+        document.getElementById("toggle-screen-btn").textContent =
+          "🖥️ Share Screen";
+        document
+          .getElementById("toggle-screen-btn")
+          .classList.remove("active-toggle");
+        document.getElementById("toggle-afk-btn").textContent = "💤 AFK";
+        document
+          .getElementById("toggle-afk-btn")
+          .classList.remove("afk-active");
+        renderCallTiles();
       }
 
-      function createPeerConnection(callId, isCaller) {
-        pc = new RTCPeerConnection(RTC_CONFIG);
-        localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
-        pc.ontrack = (e) => {
-          if (e.streams && e.streams[0]) {
-            document.getElementById("remote-video").srcObject = e.streams[0];
+      // Group mesh call (Firebase RTDB signaling)
+      async function joinGroupCall(withVideo) {
+        const groupId = activeChat.id;
+        callMode = "group";
+        activeCallId = groupId;
+        await enterFullscreenCall();
+        await initMedia(withVideo);
+        document.getElementById("call-title").textContent =
+          `Group Call · ${activeChat.name}`;
+        document.getElementById("call-status").textContent =
+          "Connected to group room";
+
+        const roomPath = `groupCalls/${groupId}`;
+        await db
+          .ref(`${roomPath}/participants/${currentUser}`)
+          .set({ joinedAt: Date.now(), afk: false, sharing: false });
+        db.ref(`${roomPath}/participants/${currentUser}`)
+          .onDisconnect()
+          .remove();
+
+        groupRoomRef = db.ref(`${roomPath}/participants`);
+        groupRoomRef.on("child_added", async (snap) => {
+          const peerId = snap.key;
+          if (!peerId || peerId === currentUser) return;
+          const val = snap.val() || {};
+          if (!groupPeers[peerId])
+            groupPeers[peerId] = {
+              pc: null,
+              stream: new MediaStream(),
+              afk: !!val.afk,
+              sharing: !!val.sharing,
+            };
+          else {
+            groupPeers[peerId].afk = !!val.afk;
+            groupPeers[peerId].sharing = !!val.sharing;
           }
+          renderCallTiles();
+          // Deterministic offerer so both sides don't collide
+          if (currentUser < peerId && !groupPeers[peerId].pc) {
+            await setupGroupPeer(groupId, peerId, true);
+          }
+        });
+        groupRoomRef.on("child_changed", (snap) => {
+          const peerId = snap.key;
+          if (!groupPeers[peerId]) return;
+          const val = snap.val() || {};
+          groupPeers[peerId].afk = !!val.afk;
+          groupPeers[peerId].sharing = !!val.sharing;
+          renderCallTiles();
+        });
+        groupRoomRef.on("child_removed", (snap) => {
+          const peerId = snap.key;
+          if (groupPeers[peerId]) {
+            groupPeers[peerId].pc?.close();
+            delete groupPeers[peerId];
+            renderCallTiles();
+          }
+        });
+
+        groupSignalsRef = db.ref(`${roomPath}/signals/${currentUser}`);
+        groupSignalsRef.on("child_added", async (snap) => {
+          const sig = snap.val();
+          if (!sig || !sig.from) return;
+          const peerId = sig.from;
+          if (!groupPeers[peerId])
+            groupPeers[peerId] = {
+              pc: null,
+              stream: new MediaStream(),
+              afk: false,
+              sharing: false,
+            };
+          if (!groupPeers[peerId].pc)
+            await setupGroupPeer(groupId, peerId, false);
+          const pc = groupPeers[peerId].pc;
+          if (sig.type === "offer") {
+            await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+            const ans = await pc.createAnswer();
+            await pc.setLocalDescription(ans);
+            await db
+              .ref(`${roomPath}/signals/${peerId}`)
+              .push({ from: currentUser, type: "answer", sdp: ans });
+          } else if (sig.type === "answer") {
+            await pc.setRemoteDescription(new RTCSessionDescription(sig.sdp));
+          } else if (sig.type === "candidate" && sig.candidate) {
+            await pc
+              .addIceCandidate(new RTCIceCandidate(sig.candidate))
+              .catch(() => {});
+          }
+        });
+      }
+
+      async function setupGroupPeer(groupId, peerId, isCaller) {
+        const pc = new RTCPeerConnection(RTC_CONFIG);
+        groupPeers[peerId].pc = pc;
+        const activeVid =
+          isSharingScreen && screenStream
+            ? screenStream.getVideoTracks()[0]
+            : localStream.getVideoTracks()[0];
+        localStream
+          .getAudioTracks()
+          .forEach((t) => pc.addTrack(t, localStream));
+        if (activeVid) pc.addTrack(activeVid, localStream);
+        pc.ontrack = (e) => {
+          if (e.streams && e.streams[0])
+            groupPeers[peerId].stream = e.streams[0];
+          else if (e.track) groupPeers[peerId].stream.addTrack(e.track);
+          renderCallTiles();
+        };
+        pc.onicecandidate = (e) => {
+          if (e.candidate)
+            db.ref(`groupCalls/${groupId}/signals/${peerId}`).push({
+              from: currentUser,
+              type: "candidate",
+              candidate: e.candidate.toJSON(),
+            });
+        };
+        if (isCaller) {
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await db
+            .ref(`groupCalls/${groupId}/signals/${peerId}`)
+            .push({ from: currentUser, type: "offer", sdp: offer });
+        }
+      }
+
+      // 1-on-1 DM Call
+      function createDmPeerConnection(callId, isCaller) {
+        dmPc = new RTCPeerConnection(RTC_CONFIG);
+        dmPc._remoteStream = new MediaStream();
+        const activeVid =
+          isSharingScreen && screenStream
+            ? screenStream.getVideoTracks()[0]
+            : localStream.getVideoTracks()[0];
+        localStream
+          .getAudioTracks()
+          .forEach((t) => dmPc.addTrack(t, localStream));
+        if (activeVid) dmPc.addTrack(activeVid, localStream);
+        dmPc.ontrack = (e) => {
+          if (e.streams && e.streams[0]) dmPc._remoteStream = e.streams[0];
+          else if (e.track) dmPc._remoteStream.addTrack(e.track);
+          renderCallTiles();
         };
         const candPath = isCaller ? "callerCandidates" : "calleeCandidates";
         const remoteCandPath = isCaller
           ? "calleeCandidates"
           : "callerCandidates";
-        pc.onicecandidate = (e) => {
-          if (e.candidate && activeCallId === callId) {
+        dmPc.onicecandidate = (e) => {
+          if (e.candidate && activeCallId === callId)
             db.ref(`calls/${callId}/${candPath}`).push(e.candidate.toJSON());
-          }
         };
         candidateRef = db.ref(`calls/${callId}/${remoteCandPath}`);
         candidateRef.on("child_added", async (s) => {
           const val = s.val();
-          if (val && pc && pc.remoteDescription) {
-            await pc.addIceCandidate(new RTCIceCandidate(val)).catch(() => {});
-          }
+          if (val && dmPc && dmPc.remoteDescription)
+            await dmPc
+              .addIceCandidate(new RTCIceCandidate(val))
+              .catch(() => {});
         });
       }
 
@@ -1776,27 +2792,21 @@
         if (!activeChat || !currentUser) return;
         try {
           if (activeChat.type === "group") {
-            await initMedia(withVideo);
-            document.getElementById("call-overlay").style.display = "flex";
-            document.getElementById("call-title").textContent =
-              `Group Preview · ${activeChat.name}`;
-            document.getElementById("call-status").textContent =
-              "1-on-1 WebRTC signaling is active for DMs.";
+            await joinGroupCall(withVideo);
             return;
           }
-          const target = activeChat.name;
-          const callId = `${currentUser}_${target}_${Date.now()}`;
+          callMode = "dm";
+          const target = activeChat.name,
+            callId = `${currentUser}_${target}_${Date.now()}`;
           activeCallId = callId;
-          document.getElementById("call-overlay").style.display = "flex";
+          await enterFullscreenCall();
           document.getElementById("call-title").textContent =
             `${withVideo ? "Video" : "Voice"} Call · @${target}`;
           document.getElementById("call-status").textContent = "Calling...";
-
           await initMedia(withVideo);
-          createPeerConnection(callId, true);
-
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
+          createDmPeerConnection(callId, true);
+          const offer = await dmPc.createOffer();
+          await dmPc.setLocalDescription(offer);
           await db
             .ref(`calls/${callId}`)
             .set({
@@ -1809,16 +2819,14 @@
           await db
             .ref(`incomingCalls/${target}`)
             .set({ callId, from: currentUser, video: withVideo });
-
           callAnswerRef = db.ref(`calls/${callId}/answer`);
           callAnswerRef.on("value", async (s) => {
             const ans = s.val();
-            if (ans && pc && !pc.currentRemoteDescription) {
-              await pc.setRemoteDescription(new RTCSessionDescription(ans));
+            if (ans && dmPc && !dmPc.currentRemoteDescription) {
+              await dmPc.setRemoteDescription(new RTCSessionDescription(ans));
               document.getElementById("call-status").textContent = "Connected";
             }
           });
-
           callStatusRef = db.ref(`calls/${callId}/status`);
           callStatusRef.on("value", (s) => {
             if (s.val() === "ended" || s.val() === "declined") endCall(false);
@@ -1859,6 +2867,7 @@
           const { callId, from, video } = pendingCall;
           pendingCall = null;
           activeCallId = callId;
+          callMode = "dm";
           try {
             await db.ref(`incomingCalls/${currentUser}`).remove();
             const snap = await db.ref(`calls/${callId}`).get();
@@ -1867,22 +2876,20 @@
               endCall(false);
               return;
             }
-            document.getElementById("call-overlay").style.display = "flex";
+            await enterFullscreenCall();
             document.getElementById("call-title").textContent =
               `${video ? "Video" : "Voice"} Call · @${from}`;
             document.getElementById("call-status").textContent = "Connected";
-
             await initMedia(video);
-            createPeerConnection(callId, false);
-            await pc.setRemoteDescription(
+            createDmPeerConnection(callId, false);
+            await dmPc.setRemoteDescription(
               new RTCSessionDescription(callData.offer),
             );
-            const answer = await pc.createAnswer();
-            await pc.setLocalDescription(answer);
+            const answer = await dmPc.createAnswer();
+            await dmPc.setLocalDescription(answer);
             await db
               .ref(`calls/${callId}`)
               .update({ answer, status: "accepted" });
-
             callStatusRef = db.ref(`calls/${callId}/status`);
             callStatusRef.on("value", (s) => {
               if (s.val() === "ended") endCall(false);
@@ -1912,41 +2919,156 @@
               .catch(() => {});
         });
 
+      async function stopScreenShare() {
+        if (screenStream) {
+          screenStream.getTracks().forEach((t) => t.stop());
+          screenStream = null;
+        }
+        isSharingScreen = false;
+        document.getElementById("toggle-screen-btn").textContent =
+          "🖥️ Share Screen";
+        document
+          .getElementById("toggle-screen-btn")
+          .classList.remove("active-toggle");
+        const camTrack = localStream?.getVideoTracks()[0] || null;
+        await replaceOutgoingVideoTrack(camTrack);
+        if (callMode === "group" && activeCallId && currentUser)
+          db.ref(
+            `groupCalls/${activeCallId}/participants/${currentUser}/sharing`,
+          )
+            .set(false)
+            .catch(() => {});
+        renderCallTiles();
+      }
+
+      document
+        .getElementById("toggle-screen-btn")
+        .addEventListener("click", async () => {
+          if (isSharingScreen) {
+            await stopScreenShare();
+            return;
+          }
+          try {
+            if (!navigator.mediaDevices?.getDisplayMedia)
+              throw new Error(
+                "Screen sharing is not supported in this browser.",
+              );
+            screenStream = await navigator.mediaDevices.getDisplayMedia({
+              video: true,
+              audio: false,
+            });
+            isSharingScreen = true;
+            const screenTrack = screenStream.getVideoTracks()[0];
+            screenTrack.onended = () => stopScreenShare();
+            await replaceOutgoingVideoTrack(screenTrack);
+            document.getElementById("toggle-screen-btn").textContent =
+              "🛑 Stop Share";
+            document
+              .getElementById("toggle-screen-btn")
+              .classList.add("active-toggle");
+            if (callMode === "group" && activeCallId && currentUser)
+              db.ref(
+                `groupCalls/${activeCallId}/participants/${currentUser}/sharing`,
+              )
+                .set(true)
+                .catch(() => {});
+            renderCallTiles();
+          } catch (err) {
+            alert(
+              "Screen share cancelled or unavailable: " + (err.message || err),
+            );
+          }
+        });
+
+      document
+        .getElementById("toggle-afk-btn")
+        .addEventListener("click", () => {
+          isAfk = !isAfk;
+          const btn = document.getElementById("toggle-afk-btn");
+          if (isAfk) {
+            preAfkMicMuted = micMuted;
+            preAfkCamOff = camOff;
+            micMuted = true;
+            camOff = true;
+            localStream?.getAudioTracks().forEach((t) => (t.enabled = false));
+            localStream?.getVideoTracks().forEach((t) => (t.enabled = false));
+            btn.textContent = "💤 Back (AFK)";
+            btn.classList.add("afk-active");
+          } else {
+            micMuted = preAfkMicMuted;
+            camOff = preAfkCamOff;
+            localStream
+              ?.getAudioTracks()
+              .forEach((t) => (t.enabled = !micMuted));
+            localStream?.getVideoTracks().forEach((t) => (t.enabled = !camOff));
+            btn.textContent = "💤 AFK";
+            btn.classList.remove("afk-active");
+          }
+          document.getElementById("toggle-mic-btn").textContent = micMuted
+            ? "🔇 Unmute"
+            : "🎤 Mute";
+          document.getElementById("toggle-cam-btn").textContent = camOff
+            ? "📷 Cam On"
+            : "📷 Cam Off";
+          if (callMode === "group" && activeCallId && currentUser)
+            db.ref(`groupCalls/${activeCallId}/participants/${currentUser}/afk`)
+              .set(isAfk)
+              .catch(() => {});
+          renderCallTiles();
+        });
+
       function endCall(notifyRemote = true) {
-        if (callAnswerRef) {
-          callAnswerRef.off();
-          callAnswerRef = null;
+        [
+          callAnswerRef,
+          callStatusRef,
+          candidateRef,
+          groupRoomRef,
+          groupSignalsRef,
+        ].forEach((r) => r && r.off());
+        callAnswerRef =
+          callStatusRef =
+          candidateRef =
+          groupRoomRef =
+          groupSignalsRef =
+            null;
+        if (dmPc) {
+          dmPc.close();
+          dmPc = null;
         }
-        if (callStatusRef) {
-          callStatusRef.off();
-          callStatusRef = null;
-        }
-        if (candidateRef) {
-          candidateRef.off();
-          candidateRef = null;
-        }
-        if (pc) {
-          pc.close();
-          pc = null;
+        Object.values(groupPeers).forEach((p) => p.pc?.close());
+        Object.keys(groupPeers).forEach((k) => delete groupPeers[k]);
+        if (screenStream) {
+          screenStream.getTracks().forEach((t) => t.stop());
+          screenStream = null;
         }
         if (localStream) {
           localStream.getTracks().forEach((t) => t.stop());
           localStream = null;
         }
-        if (activeCallId) {
-          if (notifyRemote)
+        if (activeCallId && currentUser) {
+          if (callMode === "group") {
+            db.ref(`groupCalls/${activeCallId}/participants/${currentUser}`)
+              .remove()
+              .catch(() => {});
+            db.ref(`groupCalls/${activeCallId}/signals/${currentUser}`)
+              .remove()
+              .catch(() => {});
+          } else if (notifyRemote) {
             db.ref(`calls/${activeCallId}/status`)
               .set("ended")
               .catch(() => {});
-          if (currentUser)
             db.ref(`incomingCalls/${currentUser}`)
               .remove()
               .catch(() => {});
-          activeCallId = null;
+          }
         }
-        document.getElementById("remote-video").srcObject = null;
-        document.getElementById("local-video").srcObject = null;
+        activeCallId = callMode = null;
+        isSharingScreen = isAfk = false;
+        document.getElementById("call-grid").innerHTML = "";
+        document.getElementById("effects-drawer").classList.remove("open");
         document.getElementById("call-overlay").style.display = "none";
+        if (document.fullscreenElement && document.exitFullscreen)
+          document.exitFullscreen().catch(() => {});
       }
 
       document
